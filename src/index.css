@@ -2,17 +2,104 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Design tokens, borrowed from NINA: "paper" (light) and "night" (dark).
+   The portfolio's yellow stays as the one accent color. */
 @layer base {
+  :root {
+    --page: 245 245 239; /* #f5f5ef */
+    --surface: 255 250 242; /* #fffaf2 */
+    --ink: 32 58 60; /* #203a3c */
+    --muted: 95 110 106; /* #5f6e6a */
+    --line: 220 226 218; /* #dce2da */
+    --accent: 161 98 7; /* #a16207, readable yellow on paper */
+    --fire: 234 179 8; /* #eab308, fills: dots, buttons, markers */
+  }
+  .dark {
+    --page: 5 7 8; /* #050708 */
+    --surface: 13 17 19; /* #0d1113 */
+    --ink: 230 236 238; /* #e6ecee */
+    --muted: 141 156 161; /* #8d9ca1 */
+    --line: 35 41 44; /* #23292c */
+    --accent: 234 179 8; /* #eab308 */
+  }
+
   body {
-    font-family: 'Poppins', sans-serif;
+    @apply bg-page font-sans text-ink antialiased;
+  }
+  ::selection {
+    @apply bg-fire text-black;
+  }
+  /* Keyboard focus: visible ring, offset from the element */
+  :focus-visible {
+    outline: 3px solid rgb(var(--fire));
+    outline-offset: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Every section: a hairline divider on top and the same vertical rhythm */
+  .section {
+    @apply mx-auto w-full max-w-7xl scroll-mt-16 border-t border-line px-4 py-24 sm:px-6 lg:px-8 lg:py-32;
+    /* Full-bleed divider: the top border is painted 100vw out to both sides
+       (border-image outset doesn't affect layout); the content column clips it */
+    border-image: linear-gradient(rgb(var(--line)), rgb(var(--line))) 1 / 1px 0
+      0 0 / 0 100vw;
+  }
+  /* Small label above a title: "02 · Projects" */
+  .kicker {
+    @apply text-xs font-medium uppercase tracking-[.14em] text-muted;
+  }
+  /* Condensed editorial titles */
+  .display {
+    @apply font-display font-semibold leading-[1.08] text-ink;
+  }
+  /* First sentence of a block: larger, full ink */
+  .lead {
+    @apply max-w-[60ch] text-lg leading-relaxed text-ink;
+  }
+  /* Body copy: short line length, softer color */
+  .body {
+    @apply max-w-[65ch] text-base leading-relaxed text-muted;
+  }
+  /* Lists with a square accent marker */
+  .list-accent {
+    @apply max-w-[65ch] space-y-2.5;
+  }
+  .list-accent > li {
+    @apply relative pl-5 leading-relaxed text-muted;
+  }
+  .list-accent > li::before {
+    content: '';
+    @apply absolute left-0 top-[0.6em] size-1.5 bg-fire;
+  }
+  /* Bold lead-in of a list item ("Bess Solar:") */
+  .list-accent strong {
+    @apply font-semibold text-ink;
+  }
+  /* Card: surface, hairline border, accent bar on the left on hover */
+  .card {
+    @apply rounded-md border border-line bg-surface p-6 transition-shadow duration-300 hover:shadow-[inset_3px_0_0_rgb(var(--fire))];
+  }
+  /* Tech tag */
+  .chip {
+    @apply rounded-sm border border-line px-2 py-0.5 text-xs text-muted;
+  }
+  /* Text link with arrow: underline as a 1px border */
+  .text-link {
+    @apply inline-flex items-center gap-1 border-b border-current pb-0.5 text-sm font-semibold text-ink transition-colors hover:text-accent;
   }
 }
 
 .text-stroke {
   color: transparent;
-  -webkit-text-stroke: 1px #000;
-}
-
-.dark .text-stroke {
-  -webkit-text-stroke-color: #363636;
+  -webkit-text-stroke: 1px rgb(var(--muted) / 0.35);
 }

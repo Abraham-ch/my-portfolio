@@ -4,6 +4,7 @@ import {
   BessSolar,
   GaloissAcademy,
   JWControl,
+  Nina,
   RxTeeth,
   SkyTech,
   SmartTransit,
@@ -90,6 +91,15 @@ export const WorkExperience = [
 ]
 
 export const Experiences = [
+  {
+    title: 'NINA',
+    description:
+      'Atlas satelital de incendios creado para NASA Space Apps 2026. NINA une dos generaciones de satélites de fuego de la NASA (MODIS y VIIRS) en un solo registro comparable desde el año 2000. Así, quien gestiona incendios puede ver dónde y cuándo ardió un territorio y si esta temporada es inusual. Incluye globo 3D, calendario del fuego año × mes, un analista con IA y un reporte técnico imprimible.',
+    stack:
+      'React 19 · TypeScript · Vite · CesiumJS · FastAPI · DuckDB · Parquet · Claude API · Docker · Fly.io',
+    link: 'https://fly.io/apps/nina-cold-stone-3421',
+    img: Nina,
+  },
   {
     title: 'Attendance Service',
     description:

@@ -1,5 +1,6 @@
 import { Subtitle } from '@/components/Subtitle'
 import { useLanguage } from '@/context/LanguageContext'
+import { sentences } from '@/utils/text'
 
 type Props = {
   services: Service[]
@@ -16,21 +17,44 @@ export const Services = ({ services }: Props) => {
   return (
     <section
       id='services'
-      className='relative min-h-dvh flex flex-col justify-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'
+      className='section relative overflow-hidden pb-40 lg:pb-56'
     >
-      <Subtitle text={t.Subtitles.services} />
-      <article className='flex flex-col md:flex-row space-y-6 md:space-y-0 md:space-x-8 items-start md:items-center pt-16'>
-        <span className='text-[200px] md:text-[300px] lg:text-[350px] leading-none text-stroke'>
+      <Subtitle
+        text={t.Subtitles.services}
+        index={1}
+        label={t.Navigation.sections.services}
+      />
+      <div className='mt-16 grid gap-6 lg:grid-cols-[auto_1fr] lg:items-center'>
+        <span
+          className='text-stroke hidden font-display text-[320px] font-semibold leading-none lg:block'
+          aria-hidden
+        >
           S
         </span>
-        {services.map((service) => (
-          <span key={service.title} className='dark:text-white space-y-4'>
-            <h3 className='text-2xl'>{service.title}</h3>
-            <p className='text-base'>{service.description}</p>
-          </span>
-        ))}
-      </article>
-      <span className='absolute bottom-0 text-[64px] md:text-[120px] lg:text-[150px] text-stroke uppercase font-bold'>
+        <ol className='grid gap-6 md:grid-cols-3'>
+          {services.map((service, i) => {
+            const [lead, ...rest] = sentences(service.description)
+            return (
+              <li key={service.title} className='card space-y-3'>
+                <p className='kicker text-accent'>
+                  {String(i + 1).padStart(2, '0')}
+                </p>
+                <h3 className='display text-3xl'>
+                  {service.title.replace(/\.$/, '')}
+                </h3>
+                <p className='font-medium leading-relaxed text-ink'>{lead}</p>
+                {rest.length > 0 && (
+                  <p className='body text-sm'>{rest.join(' ')}</p>
+                )}
+              </li>
+            )
+          })}
+        </ol>
+      </div>
+      <span
+        className='text-stroke pointer-events-none absolute bottom-6 left-4 select-none font-display text-[64px] font-semibold uppercase leading-none md:text-[120px] lg:text-[150px]'
+        aria-hidden
+      >
         cre8tive
       </span>
     </section>

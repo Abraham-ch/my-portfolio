@@ -14,12 +14,13 @@ export const Skills = () => {
   const column5 = Info.slice(11, 13)
 
   return (
-    <section
-      id='skills'
-      className='min-h-screen pt-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'
-    >
-      <div className='mb-12'>
-        <Subtitle text={t.Subtitles.skills} />
+    <section id='skills' className='section'>
+      <div className='mb-16'>
+        <Subtitle
+          text={t.Subtitles.skills}
+          index={4}
+          label={t.Navigation.sections.skills}
+        />
       </div>
       <div className='flex flex-col md:flex-row gap-5'>
         <div className='flex-1 lg:max-w-sm space-y-5'>
@@ -61,10 +62,10 @@ export const SkillContainer = (props: SkillProp) => {
   const { title, description, skills, icons } = props
 
   return (
-    <section className='bg-gray-100 dark:bg-[#1E1E1E] rounded-2xl p-6 border border-gray-300 dark:border-neutral-800 hover:border-gray-400 dark:hover:border-neutral-700 transition-all duration-300 space-y-4'>
+    <article className='card space-y-4'>
       <span className='flex justify-center'>
         {icons && (
-          <div className='flex flex-wrap px-2 justify-center gap-3 mb-4'>
+          <div className='flex flex-wrap justify-center gap-2.5'>
             {icons.map((iconName) => {
               const IconComponent = Icons[
                 iconName as keyof typeof Icons
@@ -72,9 +73,10 @@ export const SkillContainer = (props: SkillProp) => {
               return IconComponent ? (
                 <div
                   key={iconName}
-                  className='bg-white dark:bg-[#141414] rounded-full w-[72px] h-[72px] items-center flex justify-center border border-gray-200 dark:border-transparent'
+                  title={iconName}
+                  className='flex size-16 items-center justify-center rounded-md border border-line bg-page'
                 >
-                  <IconComponent className='w-10 h-10' />
+                  <IconComponent className='size-9' />
                 </div>
               ) : null
             })}
@@ -85,7 +87,7 @@ export const SkillContainer = (props: SkillProp) => {
             {skills.map((skill) => (
               <span
                 key={skill}
-                className='px-3 py-2 bg-white dark:bg-[#141414] text-gray-700 dark:text-gray-300 text-sm rounded-full border border-gray-200 dark:border-transparent'
+                className='rounded-sm border border-line bg-page px-3 py-1.5 text-sm text-ink'
               >
                 {skill}
               </span>
@@ -93,12 +95,8 @@ export const SkillContainer = (props: SkillProp) => {
           </div>
         )}
       </span>
-      <h4 className='text-xl font-semibold text-gray-900 dark:text-white mb-3'>
-        {title}
-      </h4>
-      <p className='text-gray-600 dark:text-gray-400 text-sm mb-3'>
-        {description}
-      </p>
-    </section>
+      <h3 className='display text-2xl'>{title}</h3>
+      <p className='body text-sm'>{description}</p>
+    </article>
   )
 }

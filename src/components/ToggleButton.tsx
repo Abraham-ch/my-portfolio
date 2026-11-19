@@ -30,16 +30,16 @@ export const ToogleButton = () => {
   }
 
   return (
-    <div className='flex z-100'>
+    <div className='flex items-center z-100'>
       <button
-        className='ml-2 transition-colors hover:text-blue-800 dark:hover:text-white dark:text-yellow-500 rounded-full block dark:hidden'
+        className='ml-2 rounded-full text-ink transition-colors hover:text-accent block dark:hidden'
         onClick={handleChangeTheme}
         title='Light theme'
       >
         <Sun className='h-6 dark:hidden' />
       </button>
       <button
-        className='ml-2 transition-colors hover:text-blue-800 dark:hover:text-white dark:text-yellow-500 rounded-full dark:block hidden'
+        className='ml-2 rounded-full text-accent transition-colors hover:text-ink dark:block hidden'
         onClick={handleChangeTheme}
         title='Dark theme'
       >

@@ -4,158 +4,100 @@ import { ChevronRight } from '@/assets/svg/main'
 import { Subtitle } from '@/components'
 import { useLanguage } from '@/context/LanguageContext'
 import { cn } from '@/utils/cn'
+import { sentences, stackList } from '@/utils/text'
+
+type Project = {
+  title: string
+  description: string
+  link: string
+  stack?: string
+  img?: string
+}
 
 const Experience = () => {
   const { t } = useLanguage()
-  const Experiences = t.Experiences
+  const Experiences: Project[] = t.Experiences
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
   const triggerRefs = useRef<(HTMLDivElement | null)[]>([])
 
-  const handleIntersection = (entries: IntersectionObserverEntry[]) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const index = triggerRefs.current.indexOf(
-          entry.target as HTMLDivElement,
-        )
-        if (index !== -1) {
-          setActiveIndex(index)
-        }
-      }
-    })
-  }
-
   useEffect(() => {
-    const observer = new IntersectionObserver(handleIntersection, {
-      threshold: 0.5,
-      rootMargin: '0px',
-    })
-
-    triggerRefs.current.forEach((ref) => {
-      if (ref) observer.observe(ref)
-    })
-
-    return () => {
-      observer.disconnect()
-    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          const index = triggerRefs.current.indexOf(
+            entry.target as HTMLDivElement,
+          )
+          if (index !== -1) setActiveIndex(index)
+        })
+      },
+      { threshold: 0.5 },
+    )
+    triggerRefs.current.forEach((ref) => ref && observer.observe(ref))
+    return () => observer.disconnect()
   }, [])
 
   const imageClass =
-    'h-[600px] xl:h-[800px] rounded-lg aspect-[16/12] object-cover transition-all duration-700 ease-out'
+    'h-[600px] xl:h-[800px] rounded-md border border-line aspect-[16/12] object-cover transition-all duration-700 ease-out'
   const activeClass = (index: number) =>
     activeIndex === index
       ? 'opacity-100 translate-x-32 xl:translate-x-56 scale-100'
       : 'opacity-30 translate-x-48 xl:translate-x-72 scale-90'
 
   return (
-    <section
-      id='projects'
-      className='mx-auto px-4 sm:px-6 lg:pl-16 pt-32 w-full'
-    >
-      <div className='max-w-sm'>
-        <Subtitle text={t.Subtitles.projects} />
-      </div>
-      <div className='flex flex-col lg:flex-row justify-between items-start min-h-screen gap-8 overflow-x-clip'>
-        <article className='lg:sticky lg:top-0 pt-8 lg:pt-32 w-full lg:max-w-[400px] space-y-4 self-start'>
+    <section id='projects' className='section max-w-none pb-0 lg:pb-0'>
+      <Subtitle
+        text={t.Subtitles.projects}
+        index={3}
+        label={t.Navigation.sections.projects}
+      />
+      <div className='flex min-h-screen flex-col items-start justify-between gap-8 overflow-x-clip lg:flex-row'>
+        <ol className='w-full space-y-2 self-start pt-8 lg:sticky lg:top-0 lg:w-[400px] lg:shrink-0 lg:pt-32'>
           {Experiences.map((experience, index) => (
-            <div key={experience.title} className='overflow-hidden'>
+            <li key={experience.title} className='overflow-hidden'>
               <h3
-                className={`text-xl md:text-2xl font-semibold transition-colors duration-500 ${
+                className={cn(
+                  'display flex items-baseline gap-3 py-1 text-2xl transition-colors duration-500 md:text-3xl',
                   activeIndex === index
-                    ? 'text-yellow-500'
-                    : 'text-gray-600 dark:text-gray-300'
-                }`}
+                    ? 'text-accent'
+                    : 'text-ink lg:text-muted',
+                )}
               >
+                <span className='font-sans text-xs font-medium tabular-nums'>
+                  {String(index + 1).padStart(2, '0')}
+                </span>
                 {experience.title}
               </h3>
-              {/* Mobile/Tablet: Always show description */}
-              <div className='lg:hidden mt-4 space-y-2'>
-                <p className='text-sm md:text-base text-gray-700 dark:text-white'>
-                  {experience.description}
-                </p>
-                {'stack' in experience && (
-                  <p className='text-sm text-gray-600 dark:text-gray-300'>
-                    {experience.stack}
-                  </p>
-                )}
-                {experience.link && (
-                  <a
-                    href={experience.link}
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    className='text-gray-600 dark:text-gray-300 flex font-bold text-sm md:text-base hover:text-blue-600 dark:hover:text-yellow-400'
-                  >
-                    Learn more <ChevronRight className='w-5' />
-                  </a>
-                )}
-                {experience.img && (
-                  <ProjectLink href={experience.link} title={experience.title}>
-                    <img
-                      src={experience.img}
-                      alt={experience.title}
-                      className='w-full h-auto rounded-lg object-cover mt-4'
-                    />
-                  </ProjectLink>
-                )}
+              {/* Mobile/Tablet: always open */}
+              <div className='mb-10 mt-4 lg:hidden'>
+                <ProjectDetails project={experience} />
+                <ProjectMedia project={experience} className='mt-6 w-full' />
               </div>
-              {/* Desktop: Collapsing behavior */}
+              {/* Desktop: only the active project is open */}
               <div
                 className={cn(
-                  'hidden lg:block transition-all duration-500 ease-in-out overflow-hidden',
+                  'hidden overflow-hidden transition-all duration-500 ease-in-out lg:block',
                   activeIndex === index
-                    ? 'max-h-[40rem] opacity-100 mt-4'
-                    : 'max-h-0 opacity-0 mt-0',
+                    ? 'mb-6 mt-4 max-h-[40rem] opacity-100'
+                    : 'mt-0 max-h-0 opacity-0',
                 )}
               >
-                <p className='text-base text-gray-700 dark:text-white'>
-                  {experience.description}
-                </p>
-                {'stack' in experience && (
-                  <p className='mt-2 text-sm text-gray-600 dark:text-gray-300'>
-                    {experience.stack}
-                  </p>
-                )}
-                {experience.link && (
-                  <a
-                    href={experience.link}
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    className='mt-2 text-gray-600 dark:text-gray-300 flex font-bold hover:text-blue-600 dark:hover:text-yellow-400'
-                  >
-                    Learn more <ChevronRight className='w-5' />
-                  </a>
-                )}
+                <ProjectDetails project={experience} />
               </div>
-            </div>
+            </li>
           ))}
-        </article>
-        {/* Desktop only: Scrolling images with intersection observer */}
-        <figure className='hidden lg:block py-4 space-y-2 flex-shrink-0 overflow-x-hidden'>
+        </ol>
+        {/* Desktop only: scrolling images drive the active project */}
+        <figure className='hidden flex-shrink-0 space-y-2 overflow-x-hidden py-4 lg:block'>
           {Experiences.map((experience, index) => (
             <div key={experience.title} className='relative'>
-              {/* ponytail: placeholder until the project has a screenshot */}
-              <ProjectLink href={experience.link} title={experience.title}>
-                {experience.img ? (
-                  <img
-                    src={experience.img}
-                    alt={experience.title}
-                    className={cn(imageClass, activeClass(index))}
-                  />
-                ) : (
-                  <div
-                    className={cn(
-                      imageClass,
-                      activeClass(index),
-                      'flex items-center justify-center bg-neutral-200 dark:bg-neutral-900 text-4xl font-bold text-yellow-500',
-                    )}
-                  >
-                    {experience.title}
-                  </div>
-                )}
-              </ProjectLink>
-              {/* Invisible trigger div */}
+              <ProjectMedia
+                project={experience}
+                className={cn(imageClass, activeClass(index))}
+              />
               <div
                 ref={(el) => (triggerRefs.current[index] = el)}
-                className='absolute top-1/2 left-0 w-full h-2'
+                className='absolute left-0 top-1/2 h-2 w-full'
                 aria-hidden='true'
               />
             </div>
@@ -166,28 +108,77 @@ const Experience = () => {
   )
 }
 
-// Wraps project media in a link when the project has one
-const ProjectLink = ({
-  href,
-  title,
-  children,
+// Lead sentence + the rest as a short list, instead of one long paragraph
+const ProjectDetails = ({ project }: { project: Project }) => {
+  const [lead, ...rest] = sentences(project.description)
+  return (
+    <div className='space-y-4'>
+      <p className='font-medium leading-relaxed text-ink'>{lead}</p>
+      {rest.length > 0 && (
+        <ul className='list-accent text-sm'>
+          {rest.map((sentence) => (
+            <li key={sentence}>{sentence}</li>
+          ))}
+        </ul>
+      )}
+      {project.stack && (
+        <ul className='flex flex-wrap gap-1.5' aria-label='Stack'>
+          {stackList(project.stack).map((tech) => (
+            <li key={tech} className='chip'>
+              {tech}
+            </li>
+          ))}
+        </ul>
+      )}
+      {project.link && (
+        <a
+          href={project.link}
+          target='_blank'
+          rel='noopener noreferrer'
+          className='text-link'
+        >
+          Learn more <ChevronRight className='w-4' />
+        </a>
+      )}
+    </div>
+  )
+}
+
+const ProjectMedia = ({
+  project,
+  className,
 }: {
-  href: string
-  title: string
-  children: ReactNode
-}) =>
-  href ? (
+  project: Project
+  className?: string
+}) => {
+  let media: ReactNode
+  if (project.img)
+    media = <img src={project.img} alt={project.title} className={className} />
+  else
+    media = (
+      <div
+        className={cn(
+          className,
+          'display flex items-center justify-center bg-surface text-4xl text-accent',
+        )}
+      >
+        {project.title}
+      </div>
+    )
+
+  return project.link ? (
     <a
-      href={href}
+      href={project.link}
       target='_blank'
       rel='noopener noreferrer'
-      aria-label={title}
+      aria-label={project.title}
       className='block'
     >
-      {children}
+      {media}
     </a>
   ) : (
-    <>{children}</>
+    media
   )
+}
 
 export { Experience }

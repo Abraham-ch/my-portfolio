@@ -45,33 +45,27 @@ export const FormComponent = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className='bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-neutral-800 rounded-3xl p-8 md:p-12 w-full max-w-2xl shadow-lg dark:shadow-none'
+      className='w-full max-w-2xl rounded-md border border-line bg-surface p-6 shadow-[inset_3px_0_0_rgb(var(--fire))] md:p-10'
     >
       <div className='mb-8'>
-        <div className='w-12 h-12 bg-black dark:bg-white rounded-full flex items-center justify-center mb-6'>
+        <div className='mb-6 flex size-12 items-center justify-center rounded-md bg-fire'>
           <svg
-            className='w-6 h-6 text-white dark:text-black'
+            aria-hidden
+            className='size-6 text-black'
             fill='currentColor'
             viewBox='0 0 20 20'
           >
             <path d='M2 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm3.293 1.293a1 1 0 011.414 0l3.293 3.293 3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' />
           </svg>
         </div>
-        <h2 className='text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-3'>
-          {form.formTitle}
-        </h2>
-        <p className='text-gray-600 dark:text-gray-400 text-base md:text-lg'>
-          {form.formSubtitle}
-        </p>
+        <h2 className='display mb-3 text-4xl md:text-5xl'>{form.formTitle}</h2>
+        <p className='body'>{form.formSubtitle}</p>
       </div>
 
       <div className='space-y-6'>
         <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
           <div>
-            <label
-              htmlFor='Name'
-              className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'
-            >
+            <label htmlFor='Name' className='kicker mb-2 block'>
               {form.nameLabel}
             </label>
             <input
@@ -81,14 +75,11 @@ export const FormComponent = () => {
               type='text'
               id='Name'
               placeholder={form.namePlaceholderFull}
-              className='w-full px-4 py-3 bg-transparent border border-gray-300 dark:border-neutral-700 rounded-xl text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-blue-500 dark:focus:border-neutral-500 transition-colors'
+              className='w-full rounded-md border border-line bg-page px-4 py-3 text-ink placeholder:text-muted/70 transition-colors focus:border-fire focus:outline-none'
             />
           </div>
           <div>
-            <label
-              htmlFor='Email'
-              className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'
-            >
+            <label htmlFor='Email' className='kicker mb-2 block'>
               {form.emailLabel}
             </label>
             <input
@@ -97,16 +88,13 @@ export const FormComponent = () => {
               type='email'
               id='Email'
               placeholder={form.emailPlaceholderFull}
-              className='w-full px-4 py-3 bg-transparent border border-gray-300 dark:border-neutral-700 rounded-xl text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-blue-500 dark:focus:border-neutral-500 transition-colors'
+              className='w-full rounded-md border border-line bg-page px-4 py-3 text-ink placeholder:text-muted/70 transition-colors focus:border-fire focus:outline-none'
             />
           </div>
         </div>
 
         <div>
-          <label
-            htmlFor='Message'
-            className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'
-          >
+          <label htmlFor='Message' className='kicker mb-2 block'>
             {form.messageLabel}
           </label>
           <textarea
@@ -116,13 +104,13 @@ export const FormComponent = () => {
             minLength={10}
             rows={5}
             placeholder={form.messagePlaceholderFull}
-            className='w-full px-4 py-3 bg-transparent border border-gray-300 dark:border-neutral-700 rounded-xl text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-blue-500 dark:focus:border-neutral-500 transition-colors resize-none'
+            className='w-full rounded-md border border-line bg-page px-4 py-3 text-ink placeholder:text-muted/70 transition-colors focus:border-fire focus:outline-none resize-none'
           ></textarea>
         </div>
 
         <button
           type='submit'
-          className='w-full bg-black dark:bg-white text-white dark:text-black font-semibold py-2 md:py-4 md:px-6 rounded-xl hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors duration-200'
+          className='w-full rounded-md bg-fire px-6 py-3 font-semibold text-black transition-colors duration-200 hover:bg-yellow-400 md:py-4'
         >
           {form.submitButtonFull}
         </button>

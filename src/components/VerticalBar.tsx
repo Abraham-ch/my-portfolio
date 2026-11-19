@@ -2,14 +2,15 @@ type Props = {
   title: string[]
 }
 
+// Sticky side rail: a vertical hairline separates it from the content,
+// matching the horizontal dividers between sections.
 export const StickyVerticalBar = ({ title }: Props) => {
   return (
-    <section className='hidden xl:flex sticky top-16 justify-center items-center w-28 h-screen-16 z-100 self-start'>
-      <span className='-rotate-90 flex gap-6'>
-        <div className='dark:text-white text-neutral-800 w-48'>{title[0]}</div>
-        <div className='dark:text-gray-300 text-neutral-400 w-48'>
-          {title[1]}
-        </div>
+    <section className='sticky top-16 z-100 hidden h-screen-16 w-28 shrink-0 items-center justify-center self-start border-r border-line xl:flex'>
+      <span className='flex -rotate-90 items-center gap-4 whitespace-nowrap'>
+        <span className='kicker text-ink'>{title[0]}</span>
+        <span className='h-px w-8 bg-fire' aria-hidden />
+        <span className='kicker'>{title[1]}</span>
       </span>
     </section>
   )

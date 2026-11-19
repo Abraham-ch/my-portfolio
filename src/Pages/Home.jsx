@@ -15,7 +15,7 @@ export default function Home() {
     <main className='mx-auto'>
       <div className='flex'>
         <StickyVerticalBar title={t.About.title} />
-        <div className='w-full'>
+        <div className='w-full min-w-0 overflow-x-clip'>
           <Main />
           <FixedIcons />
           <Services services={t.Services} />
@@ -25,7 +25,7 @@ export default function Home() {
           <InTouch />
         </div>
       </div>
-      <footer className='h-10 pb-16 dark:text-gray-100 px-4 text-sm'>
+      <footer className='mx-auto max-w-7xl border-t border-line px-4 py-8 text-sm text-muted sm:px-6 lg:px-8'>
         © {year} Abraham Ch. Some rights reserved and deserved.
       </footer>
     </main>

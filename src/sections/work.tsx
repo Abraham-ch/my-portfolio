@@ -4,6 +4,7 @@ import { motion, useScroll } from 'framer-motion'
 
 import { Subtitle } from '@/components'
 import { useLanguage } from '@/context/LanguageContext'
+import { leadIn } from '@/utils/text'
 
 const Work = () => {
   const { t } = useLanguage()
@@ -15,55 +16,68 @@ const Work = () => {
   })
 
   return (
-    <section id='work' className='mx-auto px-4 sm:px-6 lg:pl-16 pt-32 w-full'>
-      <div className='max-w-sm'>
-        <Subtitle text={t.Subtitles.work} />
-      </div>
-      <ol ref={timelineRef} className='relative mt-12 max-w-3xl'>
+    <section id='work' className='section'>
+      <Subtitle
+        text={t.Subtitles.work}
+        index={2}
+        label={t.Navigation.sections.work}
+      />
+      <ol ref={timelineRef} className='relative mt-16 max-w-3xl'>
         {/* Timeline track */}
         <span
           aria-hidden='true'
-          className='absolute left-[7px] top-2 bottom-0 w-0.5 rounded-full bg-gray-300 dark:bg-neutral-800'
+          className='absolute bottom-0 left-[7px] top-2 w-0.5 rounded-full bg-line'
         />
-        {/* Glowing fill that follows the scroll */}
+        {/* Fill that follows the scroll */}
         <motion.span
           aria-hidden='true'
           style={{ scaleY: scrollYProgress }}
-          className='absolute left-[7px] top-2 bottom-0 w-0.5 origin-top rounded-full bg-yellow-500 '
+          className='absolute bottom-0 left-[7px] top-2 w-0.5 origin-top rounded-full bg-fire'
         />
         {t.WorkExperience.map((job) => (
-          <li key={job.company + job.period} className='relative pl-10 pb-12'>
+          <li
+            key={job.company + job.period}
+            className='relative pb-16 pl-10 last:pb-0'
+          >
             {/* Dot lights up once it crosses the middle of the viewport */}
             <motion.span
               aria-hidden='true'
               initial={{
-                backgroundColor: 'rgb(163, 163, 163)',
+                backgroundColor: 'rgb(141, 156, 161)',
                 boxShadow: '0 0 0 0 rgba(234, 179, 8, 0)',
               }}
               whileInView={{
                 backgroundColor: 'rgb(234, 179, 8)',
-                boxShadow: '0 0 16px 4px rgba(234, 179, 8, 0.6)',
+                boxShadow: '0 0 16px 4px rgba(234, 179, 8, 0.5)',
               }}
               viewport={{ margin: '0px 0px -50% 0px' }}
               transition={{ duration: 0.4 }}
-              className='absolute left-0 top-1.5 w-4 h-4 rounded-full'
+              className='absolute left-0 top-1 size-4 rounded-full'
             />
-            <p className='text-sm font-semibold uppercase tracking-wide text-gray-600 dark:text-gray-300'>
-              {job.period}
-            </p>
-            <h3 className='mt-1 text-xl md:text-2xl font-semibold dark:text-white'>
-              {job.role} ·{' '}
-              <span className='text-yellow-500'>{job.company}</span>
+            <p className='kicker'>{job.period}</p>
+            <h3 className='display mt-2 text-3xl md:text-4xl'>
+              {job.role} <span className='text-muted'>·</span>{' '}
+              <span className='text-accent'>{job.company}</span>
             </h3>
-            <ul className='mt-4 space-y-2 list-disc pl-5 text-sm md:text-base text-gray-700 dark:text-white'>
-              {job.highlights.map((highlight) => (
-                <li key={highlight}>{highlight}</li>
-              ))}
+            <ul className='list-accent mt-5'>
+              {job.highlights.map((highlight) => {
+                const [label, text] = leadIn(highlight)
+                return (
+                  <li key={highlight}>
+                    {label && <strong>{label}: </strong>}
+                    {text}
+                  </li>
+                )
+              })}
             </ul>
             {job.stack.length > 0 && (
-              <p className='mt-4 text-sm text-gray-600 dark:text-gray-300'>
-                {job.stack.join(' · ')}
-              </p>
+              <ul className='mt-5 flex flex-wrap gap-1.5' aria-label='Stack'>
+                {job.stack.map((tech) => (
+                  <li key={tech} className='chip'>
+                    {tech}
+                  </li>
+                ))}
+              </ul>
             )}
           </li>
         ))}

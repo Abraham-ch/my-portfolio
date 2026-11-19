@@ -12,10 +12,10 @@ export const Header = () => {
   }
 
   return (
-    <nav className='fixed w-full px-8 max-w-full mx-auto hidden sm:flex justify-between'>
+    <nav className='fixed z-40 mx-auto hidden w-full max-w-full justify-between border-b border-line bg-page/80 px-8 backdrop-blur sm:flex'>
       <ToogleButton />
-      <div className='hidden sm:flex h-16 items-center justify-between self-end gap-4'>
-        <span className='text-neutral-800 flex gap-x-2 items-center text-sm pr-4 dark:text-white'>
+      <div className='hidden sm:flex h-16 items-center justify-between gap-4'>
+        <span className='flex items-center gap-x-2 pr-4 text-sm text-ink'>
           <button
             onClick={() => toggleLanguage('en')}
             className={cn(
@@ -28,9 +28,7 @@ export const Header = () => {
           <div
             className={cn(
               'w-2 h-2 rounded-full transition-colors duration-300',
-              language === 'en'
-                ? 'dark:bg-yellow-500 bg-blue-950'
-                : 'dark:bg-orange-500 bg-red-700',
+              language === 'en' ? 'bg-fire' : 'bg-accent',
             )}
           />
           <button

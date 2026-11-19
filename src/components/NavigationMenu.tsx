@@ -40,7 +40,7 @@ const NavigationMenu = () => {
     <>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className='hidden sm:flex items-center space-x-4 dark:text-white text-neutral-800 z-50'
+        className='z-50 hidden items-center space-x-4 text-ink sm:flex'
         aria-label='Toggle menu'
       >
         <p className='text-sm'>{t.Navigation.menu}</p>
@@ -68,7 +68,7 @@ const NavigationMenu = () => {
 
       <div
         className={cn(
-          'fixed inset-0 bg-black/95 backdrop-blur-sm z-40 transition-opacity duration-500',
+          'fixed inset-0 bg-black/70 backdrop-blur-sm z-40 transition-opacity duration-500',
           isOpen
             ? 'opacity-100 pointer-events-auto'
             : 'opacity-0 pointer-events-none',
@@ -77,7 +77,7 @@ const NavigationMenu = () => {
       >
         <nav
           className={cn(
-            'fixed right-0 top-0 h-full w-full sm:w-96 bg-gradient-to-b from-neutral-900 to-black flex flex-col items-center justify-center gap-8 transition-transform duration-500',
+            'fixed right-0 top-0 h-full w-full sm:w-96 border-l border-line bg-page flex flex-col items-start justify-center gap-6 px-12 transition-transform duration-500',
             isOpen ? 'translate-x-0' : 'translate-x-full',
           )}
         >
@@ -86,7 +86,7 @@ const NavigationMenu = () => {
               key={item.id}
               onClick={() => scrollToSection(item.id)}
               className={cn(
-                'text-4xl sm:text-5xl font-bold text-white hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-yellow-500 hover:to-orange-600 transition-all duration-300 transform hover:scale-110',
+                'font-display text-5xl font-semibold text-ink transition-all duration-300 hover:text-accent flex items-baseline gap-3',
                 isOpen
                   ? 'translate-x-0 opacity-100'
                   : 'translate-x-20 opacity-0',
@@ -95,6 +95,9 @@ const NavigationMenu = () => {
                 transitionDelay: isOpen ? `${index * 50}ms` : '0ms',
               }}
             >
+              <span className='font-sans text-xs font-medium text-muted tabular-nums'>
+                {String(index).padStart(2, '0')}
+              </span>
               {item.label}
             </button>
           ))}

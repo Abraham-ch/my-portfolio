@@ -37,7 +37,7 @@ export const BottomNav = () => {
   }, [])
 
   return (
-    <nav className='sm:hidden fixed bottom-0 inset-x-0 z-50 flex border-t border-gray-200 dark:border-neutral-800 bg-slate-100/90 dark:bg-[#0B0B0B]/90 backdrop-blur-md pb-[env(safe-area-inset-bottom)]'>
+    <nav className='sm:hidden fixed bottom-0 inset-x-0 z-50 flex border-t border-line bg-page/90 backdrop-blur-md pb-[env(safe-area-inset-bottom)]'>
       {items.map(({ id, label, Icon }) => (
         <button
           key={id}
@@ -49,9 +49,7 @@ export const BottomNav = () => {
           aria-current={active === id ? 'page' : undefined}
           className={cn(
             'flex-1 min-w-0 flex flex-col items-center gap-1 py-2 transition-colors',
-            active === id
-              ? 'text-blue-600 dark:text-yellow-500'
-              : 'text-neutral-500 dark:text-neutral-400',
+            active === id ? 'text-accent' : 'text-muted',
           )}
         >
           <Icon className='w-5 h-5' aria-hidden />

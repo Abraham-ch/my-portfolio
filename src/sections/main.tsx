@@ -1,27 +1,32 @@
 import { Avatar } from '@/assets/img'
 import Name from '@/assets/svg/name.svg?react'
 import { useLanguage } from '@/context/LanguageContext'
+import { sentences } from '@/utils/text'
 
 const Main = () => {
   const { t } = useLanguage()
   const About = t.About
+  const [lead, ...rest] = sentences(About.description)
 
   return (
     <section
       id='about-me'
-      className='flex items-center sm:pt-0 pt-10 justify-around flex-col sm:flex-row-reverse px-2 sm:h-screen-16 pb-4 sm:pb-0 max-w-7xl mx-auto'
+      className='mx-auto flex max-w-7xl flex-col-reverse items-center justify-around gap-8 px-4 pb-16 pt-10 sm:h-screen-16 sm:flex-row sm:pt-0 sm:px-6 lg:px-8'
     >
-      <div>
-        <h1 className='px-4 py-4'>
-          <Name className='dark:fill-yellow-500 fill-black dark:border-yellow-500 border-black stroke-black max-w-xs dark:stroke-yellow-500' />
-        </h1>
-        <p className='px-5 py-3 xl:text-xl text-base text-slate-700 max-w-2xl dark:text-gray-200'>
-          {About.description}
+      <div className='max-w-2xl space-y-6'>
+        <p className='kicker flex items-center gap-3'>
+          <span className='h-px w-8 bg-fire' aria-hidden />
+          {About.title.join(' · ')}
         </p>
+        <h1>
+          <Name className='max-w-xs fill-ink stroke-ink dark:fill-fire dark:stroke-fire' />
+        </h1>
+        <p className='lead xl:text-xl'>{lead}</p>
+        {rest.length > 0 && <p className='body'>{rest.join(' ')}</p>}
       </div>
 
       <img
-        className='rounded-full w-2/3 aspect-square object-cover border-blue-950 dark:border-yellow-400 h-auto sm:h-72 sm:w-auto my-4'
+        className='aspect-square h-auto w-2/3 rounded-full border border-line object-cover p-1.5 sm:h-72 sm:w-auto'
         src={Avatar}
         alt='Abraham Chafloque Arias'
         title='Abraham Chafloque'
